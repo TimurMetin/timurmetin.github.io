@@ -182,3 +182,9 @@ button {
     padding: 0.8rem;
     margin-bottom: 0;
 }
+body { flex-direction: column; justify-content: flex-start; align-items: center; gap: .85rem; }
+.portfolio-return { display: block; color: inherit; font: 700 .9rem/1.4 system-ui, sans-serif; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+main { box-sizing: border-box; padding: clamp(.85rem, 4vw, 2rem); }

@@ -43,7 +43,11 @@ let state = {
 
 const input = {
     init() {
-        window.addEventListener('keydown', (e) => this.handleKey(e.key, true));
+        window.addEventListener('keydown', (event) => {
+            if (event.target.tagName === 'BUTTON' && (event.key === ' ' || event.key === 'Enter')) return;
+            if (event.key.startsWith('Arrow') || event.key === ' ') event.preventDefault();
+            if (!event.repeat || event.key !== ' ') this.handleKey(event.key, true);
+        });
         window.addEventListener('keyup', (e) => this.handleKey(e.key, false));
         
         document.getElementById('btn-action').addEventListener('click', () => rule.togglePhase());
@@ -80,6 +84,14 @@ const input = {
         btn.addEventListener('mouseleave', () => state.keys[direction] = false);
         btn.addEventListener('touchstart', (e) => { e.preventDefault(); state.keys[direction] = true; });
         btn.addEventListener('touchend', (e) => { e.preventDefault(); state.keys[direction] = false; });
+        btn.addEventListener('touchcancel', () => state.keys[direction] = false);
+        btn.addEventListener('keydown', (event) => {
+            if (event.key === ' ' || event.key === 'Enter') state.keys[direction] = true;
+        });
+        btn.addEventListener('keyup', (event) => {
+            if (event.key === ' ' || event.key === 'Enter') state.keys[direction] = false;
+        });
+        btn.addEventListener('blur', () => state.keys[direction] = false);
     }
 };
 

@@ -180,3 +180,8 @@ button.pressed {
     color: indigo;
     font-size: 1.1rem;
 }
+body { flex-direction: column; justify-content: flex-start; align-items: center; gap: .85rem; }
+.portfolio-return { display: block; color: inherit; font: 700 .9rem/1.4 system-ui, sans-serif; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

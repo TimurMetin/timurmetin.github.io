@@ -1,66 +1,121 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Car Selection Assistant</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Timur Metin’in oyun ve arayüz tasarımı çalışmalarından oluşan kişisel portfolyosu.">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Timur Metin — Kişisel Portfolyo</title>
+  <link rel="icon" type="image/png" href="assets/portfolyo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/simplex-noise.js" defer></script>
+  <script src="icerik.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>Car Selection Assistant</h1>
-        <div class="form-section">
-            <div class="form-group">
-                <label for="budget">Budget:</label>
-                <select id="budget">
-                    <option value="">Select Budget</option>
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="purpose">Usage Purpose:</label>
-                <select id="purpose">
-                    <option value="">Select Purpose</option>
-                    <option value="city">City</option>
-                    <option value="family">Family</option>
-                    <option value="off-road">Off-road</option>
-                    <option value="sport">Sport</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="fuelType">Fuel Type:</label>
-                <select id="fuelType">
-                    <option value="">Select Fuel Type</option>
-                    <option value="petrol">Petrol</option>
-                    <option value="diesel">Diesel</option>
-                    <option value="electric">Electric</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="transmission">Transmission Type:</label>
-                <select id="transmission">
-                    <option value="" id="transmissionDefaultOption">Select Transmission</option>
-                    <option value="automatic">Automatic</option>
-                    <option value="manual">Manual</option>
-                </select>
-            </div>
-            <button id="getSuggestions">Get Suggestions</button>
-        </div>
-
-        <div id="loadingSpinner" class="spinner"></div>
-
-        <div class="results-section">
-            <div id="errorMessage" class="error-message"></div>
-            <div id="suggestionsList" class="suggestions-list"></div>
-            <button id="restartBtn" class="hidden">Restart</button>
-        </div>
+  <a class="skip" href="#ana-icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#baslangic" aria-label="Timur Metin ana sayfa"><span aria-hidden="true" class="brand-mark">✳</span> Timur Metin</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü <span aria-hidden="true">+</span></button>
+      <nav id="site-nav" aria-label="Ana menü">
+        <a href="#projeler">Projeler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a class="nav-contact" href="#iletisim">İletişim</a>
+      </nav>
     </div>
+  </header>
+  <main id="ana-icerik">
+    <section class="hero" id="baslangic" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span aria-hidden="true">✳</span> KİŞİSEL PORTFOLYO</p>
+          <h1 id="hero-title">Timur<br><em>Metin.</em></h1>
+          <p class="hero-description">Bir seçim yap, oyunlarımda o seçimin neyi değiştirdiğini gör.</p>
+          <div class="hero-choices" role="group" aria-label="Oyunu nasıl keşfetmek istersin?">
+            <button type="button" data-route="flocklight" aria-pressed="false">Sürüyü yönlendir</button>
+            <button type="button" data-route="echo-tide" aria-pressed="false">Geçmiş hamleni kullan</button>
+          </div>
+          <p class="hero-response" id="hero-response" role="status">Bir yol seç. Desen ve proje önerisi seçimine göre değişecek.</p>
+          <a class="hero-project" id="hero-project" hidden></a>
+          <a class="all-projects" href="#projeler">Tüm projeleri gör</a>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-top"><span>ETKİLEŞİMLİ DESEN</span><span id="hero-count">BAŞLANGIÇ</span></div>
+          <div class="hero-field" id="hero-field" aria-hidden="true">
+            <canvas id="hero-art" aria-hidden="true"></canvas>
+            <span class="hero-fallback" aria-hidden="true"></span>
+          </div>
+          <div class="visual-bottom"><span>Desen seçimine göre değişir.</span><button id="pause-hero" class="quiet-button" type="button" aria-pressed="false">Hareketi durdur</button></div>
+        </div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="projects-section shell" id="projeler" aria-labelledby="projects-title">
+      <div class="section-intro">
+        <div><p class="kicker"><span aria-hidden="true">✳</span> PORTFOLYO</p><h2 id="projects-title">Seçili işler<span>.</span></h2></div>
+        <p>Oyunlar ve arayüz denemeleri. Bir kartı açarak tasarım fikrini okuyabilir veya projeyi doğrudan deneyebilirsin.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Projeleri kategoriye göre filtrele">
+        <button type="button" data-filter="all" aria-pressed="true">Tümü</button>
+        <button type="button" data-filter="oyun" aria-pressed="false">Oyun</button>
+        <button type="button" data-filter="tasarim" aria-pressed="false">Tasarım</button>
+      </div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+      <p class="project-recommendation" id="project-recommendation" hidden></p>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript><p>Proje demolarını açmak için tarayıcında JavaScript’i etkinleştir.</p></noscript>
+    </section>
+
+    <section class="about-section" id="hakkimda" aria-labelledby="about-title">
+      <div class="shell about-inner">
+        <div class="about-print" aria-hidden="true"><canvas id="about-art"></canvas><span>DESEN ESKİZİ</span></div>
+        <div class="about-copy">
+          <p class="kicker"><span aria-hidden="true">✳</span> HAKKIMDA</p>
+          <h2 id="about-title">Tasarım<br><em>ve oyun.</em></h2>
+          <p id="bio">Ben Timur. Tasarımla ilgileniyorum ve oyun oynamayı seviyorum. Oyunlarda bir kuralın oyuncunun kararlarını nasıl değiştirdiğini, arayüzlerde ise bir fikrin nasıl daha anlaşılır hâle geldiğini merak ediyorum.</p>
+          <ul class="interest-list" id="interests" aria-label="İlgi alanları"><li>Tasarım</li><li>Video oyunları</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section shell" id="iletisim" aria-labelledby="contact-title">
+      <div>
+        <p class="kicker"><span aria-hidden="true">✳</span> İLETİŞİM</p>
+        <h2 id="contact-title">Konuşalım<span>.</span></h2>
+      </div>
+      <div>
+        <p id="contact-intro">Projeler hakkında geri bildirim veya birlikte üretme fikrin varsa bana ulaşabilirsin.</p>
+        <ul class="contact-links" id="contact-links"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#baslangic" aria-label="Timur Metin ana sayfa"><span aria-hidden="true" class="brand-mark">✳</span> Timur Metin</a>
+      <small>© 2026 <span id="footer-author">Timur Metin</span></small>
+      <div class="footer-links"><a href="https://github.com/TimurMetin/timurmetin.github.io#krediler">Krediler</a><a href="#baslangic">Başa dön</a></div>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <div><p class="kicker" id="dialog-category"></p><h2 id="dialog-title" tabindex="-1"></h2></div>
+      <form method="dialog"><button class="close-button" aria-label="Projeyi kapat" type="submit">×</button></form>
+    </div>
+    <div class="dialog-content">
+      <p id="dialog-intro"></p>
+      <div id="demo"></div>
+      <p class="project-note" id="dialog-note"></p>
+    </div>
+  </dialog>
+
+  <template id="project-card">
+    <article class="project-card">
+      <button type="button" class="card-visual"><img width="1100" height="665" alt="" loading="lazy"><span class="card-open" aria-hidden="true">+</span></button>
+      <div class="card-content"><p class="card-meta"></p><h3></h3><p class="card-summary"></p><a class="card-link"></a></div>
+    </article>
+  </template>
 </body>
 </html>
