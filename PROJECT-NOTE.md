@@ -2,11 +2,11 @@
 
 ## Etkileşim vaadi
 
-Oyun oynarken bir kararın sonucunu görmek ilgimi çekiyor. Portfolyomda ziyaretçi daha ilk ekranda benzer bir şey yapabiliyor. Sürüyü yönlendirmek veya geçmiş bir hamleyi kullanmak arasında seçim yapıyor. Desen değişiyor, ilgili oyuna bir bağlantı açılıyor ve proje listesinde o oyun öne çıkıyor. Menüdeki tüm bağlantılar da doğrudan kullanılabiliyor.
+Oyun oynarken bir kararın sonucunu görmek ilgimi çekiyor. Portfolyomda ziyaretçi daha ilk ekranda benzer bir şey yapabiliyor. Flocklight ve Echo Tide arasından birini seçiyor. Desen değişiyor, ilgili oyuna bir bağlantı açılıyor ve proje listesinde o oyun öne çıkıyor. Menüdeki tüm bağlantılar da doğrudan kullanılabiliyor.
 
 ## İlkeler ve okumalar
 
-Agency, ziyaretçinin keşif yoluna karar vermesinde ortaya çıkıyor. Wardrip-Fruin ve arkadaşları (2009), kişinin yapmak istediği şeyle sistemin izin verdiği eylemler arasındaki ilişkiye dikkat çekiyor. Bu yüzden iki seçeneği oyun adlarıyla sınırlamak yerine birer eylem olarak yazdım. Örneğin “Sürüyü yönlendir” seçeneği, Flocklight’ta gerçekten yapabileceğin bir şeyi söylüyor. Seçim özgürlüğü burada iki keşif yoluyla sınırlı. Bu sınırı görünür tutmak için tüm projelerin bağlantısını her durumda gösteriyorum.
+Agency, ziyaretçinin keşif yoluna karar vermesinde ortaya çıkıyor. Wardrip-Fruin ve arkadaşları (2009), kişinin yapmak istediği şeyle sistemin izin verdiği eylemler arasındaki ilişkiye dikkat çekiyor. Bu yüzden düğmelerde oyunların adlarını gösteriyorum. Seçimden sonra gelen yanıt, oyunda yapabileceğin bir şeyi anlatıyor. Örneğin Flocklight’ta sürünün izleyeceği yolu ışık yerleştirerek değiştirebilirsin. Seçim özgürlüğü burada iki keşif yoluyla sınırlı. Bu sınırı görünür tutmak için tüm projelerin bağlantısını her durumda gösteriyorum.
 
 Reciprocity ise ikinci seçimin yanıtında ortaya çıkıyor. Rafaeli ve Sudweeks (1997), sonraki yanıtın önceki konuşma adımlarına dayanmasını etkileşimin bir ölçütü olarak ele alıyor. Ziyaretçi önce sürü yolunu, sonra hareket kaydını seçerse site ışık yerleşimini hatırlatıp zamanlamayla karşılaştırıyor. Bu yanıt iki hazır mekanik arasındaki ilişkiyi gösteriyor. Sayfa yenilenince seçim geçmişi siliniyor.
 
@@ -16,7 +16,7 @@ Atlas’ta Toolbox kümesindeki simplex-noise ile Creative Coding kümesindeki p
 
 ## Testten öğrendiklerim
 
-Kısa testten gelen geri bildirimde renkler, etkileşimler ve oyunların oynanabilmesi öne çıktı. Bunun üzerine açılışın önerdiği oyuna giden bağlantıyı daha belirgin bir düğme olarak gösterdim. Teknik kontrolde klavyeyle seçim yaptım, telefon görünümünde menüyü açtım ve ikinci yanıtın birinci seçimi hatırladığını doğruladım.
+Kısa testten gelen geri bildirimde renkler, etkileşimler ve oyunların oynanabilmesi öne çıktı. Bunun üzerine açılışın önerdiği oyuna giden bağlantıyı daha belirgin bir düğme olarak gösterdim. Düğmelerin neyi açtığını anlaşılır kılmak için etiketlere oyun adlarını ekledim. Teknik kontrolde klavyeyle seçim yaptım, telefon görünümünde menüyü açtım ve ikinci yanıtın birinci seçimi hatırladığını doğruladım.
 
 ## Kaynaklar
 

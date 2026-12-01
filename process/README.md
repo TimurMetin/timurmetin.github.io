@@ -20,7 +20,7 @@ Key Orchestra’da aynı tuşun bir müzisyeni, bir sırayı veya bütün grubu 
 
 ![Açılış ve proje kartlarının çalışan prototipi](02-calisan-prototip.jpg)
 
-**Çalışan prototip.** Açılışta eylem adları gösteriliyor. Seçim görünür yanıtı, önerilen proje bağlantısını ve kart vurgusunu birlikte değiştiriyor.
+**Çalışan prototip.** Bu görüntüde açılış düğmeleri oyun içi eylemlerin adını taşıyor. Seçim, yanıtı, oyun bağlantısını ve kart vurgusunu birlikte değiştiriyor. Son sürümde düğmelere oyunların adlarını yazdık.
 
 ![Atlas karşılaştırması](03-atlas-karsilastirmasi.jpg)
 
