@@ -88,7 +88,9 @@ h1 em { display: inline-block; padding: .08em .075em .12em 0; font-family: var(-
 .hero-description { max-width: 25rem; color: #ded8e4; font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.55; }
 .button { display: inline-flex; justify-content: center; align-items: center; padding: .82rem 1.18rem; font-weight: 750; min-height: 2.85rem; border-radius: 99px; text-decoration: none; }
 #hero-project, .all-projects { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
-#hero-project { color: var(--on-yellow); background: var(--yellow); border-radius: 99px; padding: .55rem .85rem; margin: .2rem .85rem .2rem 0; text-decoration: none; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: .9rem; }
+.mini-game-link { color: var(--yellow); }
+#hero-project { color: var(--on-yellow); background: var(--yellow); border-radius: 99px; padding: .55rem .85rem; margin-block: .2rem; text-decoration: none; }
 #hero-project:hover { background: var(--hero-text); }
 .hero-choices { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
 .hero-choices button { border: 1px solid #ad9abf; border-radius: 99px; padding: .62rem .85rem; min-height: 2.75rem; background: transparent; color: var(--hero-text); font-weight: 700; }
@@ -143,6 +145,25 @@ h2 { font-size: clamp(3rem, 6.2vw, 6rem); line-height: .95; letter-spacing: -.08
 .about-copy > p:not(.kicker) { color: var(--muted); font-size: 1.06rem; line-height: 1.59; max-width: 36rem; }
 .interest-list, .contact-links { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .48rem .85rem; margin-top: 1.15rem; }
 .interest-list li { font-size: .9rem; border: 1px solid var(--interest-line); border-radius: 99px; padding: .42rem .7rem; }
+.mini-game-section { border-bottom: 1px solid var(--line); }
+.mini-game { display: grid; grid-template-columns: 1fr minmax(0, 27rem); align-items: center; gap: clamp(1.6rem, 6vw, 5.5rem); padding-block: clamp(3rem, 6vw, 6rem); }
+.mini-game-intro h2 { font-size: clamp(3rem, 6.8vw, 6rem); }
+.mini-game-intro p { max-width: 27rem; margin-top: 1rem; color: var(--muted); line-height: 1.55; }
+.mini-game-start { margin-top: 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+.mini-game-start:hover { background: var(--yellow); color: var(--on-yellow); }
+.mini-game-intro .mini-game-result { min-height: 1.55em; margin-top: .7rem; color: var(--purple); font-weight: 700; }
+.mini-game-panel { background: var(--night); color: var(--hero-text); padding: clamp(.85rem, 3vw, 1.4rem); border-radius: .75rem; }
+.mini-game-panel :focus-visible { outline-color: var(--yellow); }
+.mini-game-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: 0 0 .9rem; }
+.mini-game-stats div { min-width: 0; padding: .4rem .25rem; text-align: center; }
+.mini-game-stats dt { font: 700 .72rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #cfc2e1; }
+.mini-game-stats dd { margin: .15rem 0 0; font: 700 1.4rem/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+.mini-game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.mini-game-grid button { position: relative; min-height: 3.5rem; aspect-ratio: 1.45; border: 1px solid #756484; border-radius: .48rem; color: #e4d6f5; background: #2c2338; font: 700 1rem/1 var(--mono); touch-action: manipulation; }
+.mini-game-grid button:disabled { cursor: default; }
+.mini-game-grid button:not(:disabled):hover { border-color: #c8aff6; }
+.mini-game-grid button[data-lit] { border-color: var(--yellow); background: #3a362c; color: var(--yellow); box-shadow: inset 0 0 .75rem #e8fb742b; }
+.mini-game-grid button[data-lit]::after { content: "✳"; position: absolute; inset: .35rem .38rem auto auto; font-size: .82rem; }
 .contact-section { padding-block: clamp(3rem, 6vw, 6rem); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.2rem; }
 .contact-links li { font-weight: 650; }
 .contact-links a { color: var(--purple); }
@@ -182,7 +203,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .language-switch button { padding-inline: .42rem; }
   #site-nav .nav-contact { padding: .5rem .7rem; }
   section[id] { scroll-margin-top: 4.25rem; }
-  .hero-inner, .about-inner, .contact-section { grid-template-columns: 1fr; }
+  .hero-inner, .about-inner, .mini-game, .contact-section { grid-template-columns: 1fr; }
   .hero-inner { padding-block: 2.7rem 1.35rem; gap: 1.8rem; }
   h1 { font-size: clamp(4.3rem, 17vw, 7rem); }
   .hero-field { height: clamp(13rem, 56vw, 21rem); }

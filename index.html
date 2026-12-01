@@ -8,11 +8,12 @@
   <title data-en="Timur Metin — Personal Portfolio">Timur Metin — Kişisel Portfolyo</title>
   <link rel="icon" type="image/png" href="assets/portfolyo.png">
   <script src="tema.js"></script>
-  <link rel="stylesheet" href="style.css?v=tema">
+  <link rel="stylesheet" href="style.css?v=oyun">
   <script src="assets/simplex-noise.js" defer></script>
   <script src="icerik.js?v=sunum" defer></script>
   <script src="ceviri.js?v=lang" defer></script>
   <script src="app.js?v=lang" defer></script>
+  <script src="mini-oyun.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#ana-icerik" data-en="Skip to content">İçeriğe geç</a>
@@ -51,8 +52,11 @@
             <button type="button" data-route="echo-tide" aria-pressed="false">Echo Tide’ı keşfet</button>
           </div>
           <p class="hero-response" id="hero-response" role="status" data-en="Pick a game. The pattern will change and a link to the game will appear here.">Bir oyun seç. Desen değişecek ve oyunun bağlantısı burada görünecek.</p>
-          <a class="hero-project" id="hero-project" hidden></a>
-          <a class="all-projects" href="#projeler" data-en="See all projects">Tüm projeleri gör</a>
+          <div class="hero-links">
+            <a class="hero-project" id="hero-project" hidden></a>
+            <a class="all-projects" href="#projeler" data-en="See all projects">Tüm projeleri gör</a>
+            <a class="all-projects mini-game-link" href="#mini-oyun" data-en="Play the mini-game" hidden>Mini oyunu oyna</a>
+          </div>
         </div>
         <div class="hero-visual">
           <div class="visual-top"><span data-en="Interactive pattern">ETKİLEŞİMLİ DESEN</span><span id="hero-count" data-en="START">BAŞLANGIÇ</span></div>
@@ -89,6 +93,35 @@
           <h2 id="about-title"><span data-en="Design">Tasarım</span><br><em data-en="and play.">ve oyun.</em></h2>
           <p id="bio">Ben Timur. Tasarımla ilgileniyorum ve oyun oynamayı seviyorum. Oyunlarda bir kuralın oyuncunun kararlarını nasıl değiştirdiğini, arayüzlerde ise bir fikrin nasıl daha anlaşılır hâle geldiğini merak ediyorum.</p>
           <ul class="interest-list" id="interests" aria-label="İlgi alanları" data-en-label="Interests"><li>Tasarım</li><li>Video oyunları</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mini-game-section" id="mini-oyun" aria-labelledby="mini-game-title" hidden>
+      <div class="shell mini-game">
+        <div class="mini-game-intro">
+          <h2 id="mini-game-title"><span data-en="Catch the light">Işığı yakala</span><span class="heading-dot">.</span></h2>
+          <p id="mini-game-rules" data-en="Catch as many lights as you can in 15 seconds. Tap the lit square or press its number. Each hit moves the light.">15 saniyede olabildiğince çok ışık yakala. Yanan kareye dokun ya da numarasına bas. Her isabette ışık yer değiştirir.</p>
+          <button type="button" class="button mini-game-start" aria-describedby="mini-game-rules">Başla</button>
+          <p class="mini-game-result" role="status"></p>
+        </div>
+        <div class="mini-game-panel">
+          <dl class="mini-game-stats">
+            <div><dt data-en="Time">Süre</dt><dd id="mini-game-time">15</dd></div>
+            <div><dt data-en="Score">Puan</dt><dd id="mini-game-score">0</dd></div>
+            <div><dt data-en="Best">Rekor</dt><dd id="mini-game-best">0</dd></div>
+          </dl>
+          <div class="mini-game-grid" role="group" aria-label="Oyun kareleri" data-en-label="Game squares">
+            <button type="button" disabled aria-keyshortcuts="1">1</button>
+            <button type="button" disabled aria-keyshortcuts="2">2</button>
+            <button type="button" disabled aria-keyshortcuts="3">3</button>
+            <button type="button" disabled aria-keyshortcuts="4">4</button>
+            <button type="button" disabled aria-keyshortcuts="5">5</button>
+            <button type="button" disabled aria-keyshortcuts="6">6</button>
+            <button type="button" disabled aria-keyshortcuts="7">7</button>
+            <button type="button" disabled aria-keyshortcuts="8">8</button>
+            <button type="button" disabled aria-keyshortcuts="9">9</button>
+          </div>
         </div>
       </div>
     </section>
