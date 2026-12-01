@@ -3,24 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BlueWatch kıyı atığı bildirimi arayüz prototipi.">
+  <meta name="description" content="BlueWatch kıyı atığı bildirimi arayüz prototipi." data-en-content="BlueWatch is a prototype for reporting coastal waste.">
   <title>BlueWatch · Timur Metin</title>
   <link rel="stylesheet" href="style.css">
-  <script src="report.js" defer></script>
+  <script src="../ceviri.js?v=lang" defer></script>
+  <script src="report.js?v=lang" defer></script>
 </head>
 <body>
-  <header><a href="../#projeler">Timur Metin · Portfolyoya dön</a></header>
+  <header><a href="../#projeler" data-portfolio-back data-en="Timur Metin · Back to portfolio">Timur Metin · Portfolyoya dön</a></header>
   <main>
     <div>
-      <p class="label">Mobil arayüz prototipi</p>
+      <p class="label" data-en="Mobile interface prototype">Mobil arayüz prototipi</p>
       <h1>BlueWatch</h1>
-      <p>Kıyıda gördüğün bir atığı bildirdiğini düşün. Atık türü ve bir örnek konum seçerek bildirim önizlemesi oluştur.</p>
+      <p data-en="Imagine you’ve found waste along the coast. Pick a type of waste and a sample location to preview your report.">Kıyıda gördüğün bir atığı bildirdiğini düşün. Atık türü ve bir örnek konum seçerek bildirim önizlemesi oluştur.</p>
     </div>
-    <section aria-label="Örnek bildirim">
+    <section aria-label="Örnek bildirim" data-en-label="Sample report">
       <p class="label" id="step">Adım 1 / 3</p>
       <h2 id="prompt" tabindex="-1">Kıyıda ne gördün?</h2>
       <div class="choices" id="choices"></div>
-      <p class="privacy">Bu prototip gerçek bir bildirim göndermez veya konum istemez.</p>
+      <p class="privacy" data-en="This prototype previews a report without sending it or requesting your location.">Bu prototip gerçek bir bildirim göndermez veya konum istemez.</p>
       <noscript><p>Örnek akışı denemek için JavaScript’i etkinleştir.</p></noscript>
     </section>
   </main>

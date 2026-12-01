@@ -4,95 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111b24">
-  <meta name="description" content="Pazarlık Adacığı'nı üç boyutlu keşfet, rotanı kaydet ve yankınla fenerleri yeniden yak.">
-  <title>Echo Tide · Fener Nöbeti 3D</title>
+  <meta name="description" content="Pazarlık Adacığı'nı üç boyutlu keşfet, rotanı kaydet ve yankınla fenerleri yeniden yak." data-en-content="Explore Pazarlık Islet in 3D, record your route and relight the lanterns with your echo.">
+  <title data-en="Echo Tide · Lantern Watch 3D">Echo Tide · Fener Nöbeti 3D</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <script src="../ceviri.js?v=lang" defer></script>
+  <script src="./dil.js?v=lang" defer></script>
+  <script src="./script.js?v=lang" defer></script>
 </head>
 <body>
-<a href="../#projeler" style="display:block;background:#181917;color:#f5decb;padding:10px 5%;font:14px system-ui;text-decoration:underline;text-underline-offset:3px">Timur Metin · Portfolyo</a>
+<a href="../#projeler" data-portfolio-back data-en="Timur Metin · Back to portfolio" style="display:block;background:#181917;color:#f5decb;padding:10px 5%;font:14px system-ui;text-decoration:underline;text-underline-offset:3px">Timur Metin · Portfolyo</a>
   <header class="topbar">
     <div class="shell bar">
       <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">◈</span> Echo Tide</a>
-      <a class="nav-link" href="#how">Nasıl oynanır? <span aria-hidden="true">↘</span></a>
+      <a class="nav-link" href="#how"><span data-en="How to play">Nasıl oynanır?</span> <span aria-hidden="true">↘</span></a>
     </div>
   </header>
 
   <main class="shell">
     <section class="intro" aria-labelledby="title">
       <div>
-        <p class="place">PAZARLIK ADACIĞI</p>
-        <h1 id="title">Fener <em>Nöbeti</em></h1>
+        <p class="place" data-en="PAZARLIK ISLET">PAZARLIK ADACIĞI</p>
+        <h1 id="title"><span data-en="Lantern">Fener</span> <em data-en="Watch">Nöbeti</em></h1>
       </div>
-      <p class="story">Fırtına adanın fenerlerini söndürdü. Adada yürü, rotanı kaydet ve yankınla fenerleri yeniden yak.</p>
+      <p class="story" data-en="A storm has put out the island’s lanterns. Walk across the island, record your route and relight the lanterns with your echo.">Fırtına adanın fenerlerini söndürdü. Adada yürü, rotanı kaydet ve yankınla fenerleri yeniden yak.</p>
     </section>
 
-    <section class="game" aria-label="Fener Nöbeti 3D oyunu">
+    <section class="game" aria-label="Fener Nöbeti 3D oyunu" data-en-label="Lantern Watch 3D game">
       <div class="world">
         <div class="world-top">
-          <h2 id="level-title">İskele</h2>
-          <output id="phase" data-phase="ready" aria-live="polite">Keşif</output>
+          <h2 id="level-title" data-en="The pier">İskele</h2>
+          <output id="phase" data-phase="ready" aria-live="polite" data-en="Explore">Keşif</output>
         </div>
         <div class="view" id="view">
-          <canvas id="scene" tabindex="0" aria-label="Üç boyutlu ada. Ok tuşları ile yürü veya gideceğin yere tıkla." aria-describedby="keyboard-help"></canvas>
-          <div id="markers" class="markers" aria-label="Fenerler"></div>
-          <div class="camera" role="group" aria-label="Kamera">
-            <button id="orbit-left" type="button" aria-label="Kamerayı sola döndür" title="Sola döndür">↶</button>
-            <button id="orbit-right" type="button" aria-label="Kamerayı sağa döndür" title="Sağa döndür">↷</button>
-            <button id="zoom-in" type="button" aria-label="Yakınlaştır" title="Yakınlaştır">+</button>
-            <button id="zoom-out" type="button" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
+          <canvas id="scene" tabindex="0" aria-label="Üç boyutlu ada. Ok tuşları ile yürü veya gideceğin yere tıkla." data-en-label="3D island. Walk with the arrow keys or click where you want to go." aria-describedby="keyboard-help"></canvas>
+          <div id="markers" class="markers" aria-label="Fenerler" data-en-label="Lanterns"></div>
+          <div class="camera" role="group" aria-label="Kamera" data-en-label="Camera">
+            <button id="orbit-left" type="button" aria-label="Kamerayı sola döndür" data-en-label="Rotate camera left" title="Sola döndür" data-en-title="Rotate left">↶</button>
+            <button id="orbit-right" type="button" aria-label="Kamerayı sağa döndür" data-en-label="Rotate camera right" title="Sağa döndür" data-en-title="Rotate right">↷</button>
+            <button id="zoom-in" type="button" aria-label="Yakınlaştır" data-en-label="Zoom in" title="Yakınlaştır" data-en-title="Zoom in">+</button>
+            <button id="zoom-out" type="button" aria-label="Uzaklaştır" data-en-label="Zoom out" title="Uzaklaştır" data-en-title="Zoom out">−</button>
           </div>
           <div id="scene-error" class="scene-error" role="status" hidden></div>
-          <div class="scene-prompt" id="scene-prompt">Gideceğin yere tıkla veya ok tuşlarıyla yürü.</div>
+          <div class="scene-prompt" id="scene-prompt" data-en="Click where you want to go or move with the arrow keys.">Gideceğin yere tıkla veya ok tuşlarıyla yürü.</div>
         </div>
         <div class="deck">
-          <button type="button" class="record" id="record"><span class="record-icon" aria-hidden="true"></span><span id="record-label">Rota kaydet</span><kbd aria-hidden="true">R</kbd></button>
-          <button type="button" class="power" id="power" aria-label="Fenerlere güç ver, basılı tut" aria-pressed="false"><span aria-hidden="true">ϟ</span><strong id="power-label">Güç ver</strong><kbd aria-hidden="true">E</kbd></button>
+          <button type="button" class="record" id="record"><span class="record-icon" aria-hidden="true"></span><span id="record-label" data-en="Record route">Rota kaydet</span><kbd aria-hidden="true">R</kbd></button>
+          <button type="button" class="power" id="power" aria-label="Fenerlere güç ver, basılı tut" data-en-label="Hold to power the lanterns" aria-pressed="false"><span aria-hidden="true">ϟ</span><strong id="power-label" data-en="Power">Güç ver</strong><kbd aria-hidden="true">E</kbd></button>
         </div>
       </div>
 
-      <aside class="mission" aria-label="Görev durumu">
+      <aside class="mission" aria-label="Görev durumu" data-en-label="Mission status">
         <div class="mission-head">
-          <p id="level-count">BÖLÜM 1 / 3</p>
-          <h2>Fenerleri yak</h2>
+          <p id="level-count" data-en="LEVEL 1 / 3">BÖLÜM 1 / 3</p>
+          <h2 data-en="Light the lanterns">Fenerleri yak</h2>
         </div>
-        <nav id="levels" class="levels" aria-label="Bölümler">
-          <button type="button" aria-label="İskele" aria-current="step">1</button>
-          <button type="button" aria-label="Enkaz geçidi" disabled>2</button>
-          <button type="button" aria-label="Dış kıyı" disabled>3</button>
+        <nav id="levels" class="levels" aria-label="Bölümler" data-en-label="Levels">
+          <button type="button" aria-label="İskele" data-en-label="The pier" aria-current="step">1</button>
+          <button type="button" aria-label="Enkaz geçidi" data-en-label="Wreck passage" disabled>2</button>
+          <button type="button" aria-label="Dış kıyı" data-en-label="Outer coast" disabled>3</button>
         </nav>
         <ol class="instructions">
-          <li><span>01</span><div><strong>Kaydı başlat</strong><small>Numaralı fenerlere sırayla yürü.</small></div></li>
-          <li><span>02</span><div><strong>Kaydı bitir</strong><small>Yankın aynı rotayı izleyecek.</small></div></li>
-          <li><span>03</span><div><strong>Güç ver</strong><small>Yankı fenerlere ulaşırken basılı tut.</small></div></li>
+          <li><span>01</span><div><strong data-en="Start recording">Kaydı başlat</strong><small data-en="Visit the numbered lanterns in order.">Numaralı fenerlere sırayla yürü.</small></div></li>
+          <li><span>02</span><div><strong data-en="Finish recording">Kaydı bitir</strong><small data-en="Your echo will retrace your route.">Yankın aynı rotayı izleyecek.</small></div></li>
+          <li><span>03</span><div><strong data-en="Power the lanterns">Güç ver</strong><small data-en="Hold the button as your echo reaches the lanterns.">Yankı fenerlere ulaşırken basılı tut.</small></div></li>
         </ol>
         <div class="status-meter">
-          <p><span id="meter-label">Fenerler</span><span id="meter-value">0 / 2</span></p>
+          <p><span id="meter-label" data-en="Lanterns">Fenerler</span><span id="meter-value">0 / 2</span></p>
           <progress id="meter" max="1" value="0" aria-labelledby="meter-label"></progress>
         </div>
         <p class="result" id="result" role="status" hidden></p>
         <div class="recovery">
-          <button type="button" id="replay" hidden>Yankıyı tekrar gönder ↻</button>
+          <button type="button" id="replay" data-en="Replay your echo ↻" hidden>Yankıyı tekrar gönder ↻</button>
           <button type="button" id="next" hidden>Sonraki bölüm →</button>
         </div>
       </aside>
     </section>
 
-    <section class="notes" id="how" aria-label="Kontroller ve premisler">
+    <section class="notes" id="how" aria-label="Kontroller ve premisler" data-en-label="Controls and interaction principles">
       <article>
-        <h2>Kontroller</h2>
-        <p id="keyboard-help">Haritada bir yere tıkla veya <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ile yürü. <kbd>R</kbd> kaydı başlatır ve bitirir. Güç vermek için <kbd>E</kbd> ya da <strong>Güç ver</strong> düğmesine basılı tut.</p>
+        <h2 data-en="Controls">Kontroller</h2>
+        <p id="keyboard-help"><span data-en="Click a point on the map or move with">Haritada bir yere tıkla veya</span> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-en="."> ile yürü.</span> <kbd>R</kbd> <span data-en="starts and ends the recording. Hold">kaydı başlatır ve bitirir. Güç vermek için</span> <kbd>E</kbd> <span data-en="or the">ya da</span> <strong data-en="Power">Güç ver</strong> <span data-en="button to power the lanterns.">düğmesine basılı tut.</span></p>
       </article>
       <article>
-        <h2>Temporality ve Feedback</h2>
-        <p>Yankı, hareketlerini zamana bağlı olarak tekrar eder. Geri sayım, kayıt işaretleri ve yanan fenerler her eylemin sonucunu gösterir.</p>
+        <h2 data-en="Temporality and Feedback">Temporality ve Feedback</h2>
+        <p data-en="Your echo repeats your movements at the recorded times. The countdown, route markers and lit lanterns show the result of each action.">Yankı, hareketlerini zamana bağlı olarak tekrar eder. Geri sayım, kayıt işaretleri ve yanan fenerler her eylemin sonucunu gösterir.</p>
       </article>
     </section>
   </main>
 
   <footer class="shell credits">
     <span>Echo Tide · Timur Metin</span>
-    <a href="https://mertseven.com/ima/lab/assets.html" target="_blank" rel="noopener">Varlıklar · Interactive Media Applications lab., Mert Seven, PhD ↗</a>
+    <a href="https://mertseven.com/ima/lab/assets.html" target="_blank" rel="noopener" data-en="Assets · Interactive Media Applications lab., Mert Seven, PhD ↗">Varlıklar · Interactive Media Applications lab., Mert Seven, PhD ↗</a>
   </footer>
 </body>
 </html>

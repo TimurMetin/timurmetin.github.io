@@ -4,6 +4,8 @@ NMED 3203 / Etkileşimli Medya Uygulamaları · Ödev 2
 
 [Canlı portfolyo](https://timurmetin.github.io/)
 
+Üst menüdeki **TR / ENG** ile Türkçe ve İngilizce arasında geçiş yapılabilir. Seçilen dil hatırlanır. İngilizce sürüm doğrudan [bu bağlantıyla](https://timurmetin.github.io/?lang=en) açılır.
+
 Oyun ve arayüz çalışmalarımı, ziyaretçinin kendi seçimiyle gezebildiği etkileşimli bir portfolyoda topluyorum.
 
 ## Etkileşim vaadi

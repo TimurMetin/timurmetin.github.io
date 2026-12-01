@@ -11,6 +11,33 @@
 
 const profile = window.PORTFOLYO;
 const sunum = profile.sunum;
+const languages = window.PORTFOLYO_DIL;
+let language = languages.preferred();
+const messages = {
+  tr: {
+    pause: "Hareketi durdur",
+    resume: "Hareketi başlat",
+    shown: (total) => total + " proje gösteriliyor.",
+    empty: "Bu kategoride henüz proje yok.",
+    open: (project) => project + " projesini aç",
+    twoRoutes: "İKİ YOL / ",
+    recommendation: (project) => "Açılışta seçtiğin yol için önerim " + project + ".",
+    invitation: (project, topic) => project + "’da " + topic + " hakkında fikrin varsa bana yazabilirsin.",
+    subject: (project) => project + " hakkında",
+  },
+  en: {
+    pause: "Pause motion",
+    resume: "Resume motion",
+    shown: (total) => total + (total === 1 ? " project shown." : " projects shown."),
+    empty: "There are no projects in this category yet.",
+    open: (project) => "Open " + project + " project details",
+    twoRoutes: "TWO PATHS / ",
+    recommendation: (project) => "Based on your choice, I suggest " + project + ".",
+    invitation: (project, topic) => "Get in touch if you have thoughts on " + topic + " in " + project + ".",
+    subject: (project) => "About " + project,
+  },
+};
+
 const desenHizi = .00065 * sunum.desenHizi;
 document.documentElement.style.setProperty("--secili-dugme-rengi", sunum.seciliDugmeRengi);
 const colors = {
@@ -36,6 +63,14 @@ function make(tag, className, content) {
   if (className) node.className = className;
   if (content) node.textContent = content;
   return node;
+}
+
+function gameCopy(id) {
+  return language === "en" ? languages.english.routes[id] : sunum.oyunlar[id];
+}
+
+function projectCopy(project) {
+  return language === "en" ? { ...project, ...languages.english.projects[project.id] } : project;
 }
 
 function mountCanvas(canvas, paint) {
@@ -148,7 +183,7 @@ function animateHero(now) {
 
 function syncHero() {
   pause.setAttribute("aria-pressed", String(heroPaused));
-  pause.textContent = heroPaused ? "Hareketi başlat" : "Hareketi durdur";
+  pause.textContent = heroPaused ? messages[language].resume : messages[language].pause;
   if (heroPaused || !heroVisible || document.hidden) {
     cancelAnimationFrame(heroFrame);
     heroFrame = 0;
@@ -185,7 +220,7 @@ const menu = select(".menu-toggle");
 function setMenu(open) {
   nav.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
-  select("span", menu).textContent = open ? "−" : "+";
+  select(".menu-symbol", menu).textContent = open ? "−" : "+";
 }
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") === "false"));
 nav.addEventListener("click", (event) => {
@@ -209,8 +244,6 @@ window.addEventListener("hashchange", markActiveLink);
 markActiveLink();
 
 select("#footer-author").textContent = profile.author;
-select("#bio").textContent = profile.bio;
-select("#interests").replaceChildren(...profile.interests.map((interest) => make("li", "", interest)));
 
 const contactLinks = select("#contact-links");
 const contacts = [
@@ -235,22 +268,26 @@ let selectedFilter = "all";
 const cards = profile.projects.map((project) => {
   const card = template.content.firstElementChild.cloneNode(true);
   const open = select(".card-visual", card);
-  const cover = select("img", open);
-  const link = select(".card-link", card);
   card.id = "kart-" + project.id;
-  cover.src = project.cover;
-  cover.alt = project.coverAlt;
-  select(".card-meta", card).textContent = project.type;
+  select("img", open).src = project.cover;
   select("h3", card).textContent = project.title;
-  select(".card-summary", card).textContent = project.summary;
-  link.href = project.url;
-  link.textContent = project.action;
-  open.setAttribute("aria-label", project.title + " projesini aç");
   open.setAttribute("aria-haspopup", "dialog");
   open.addEventListener("click", () => openProject(project, open));
   grid.append(card);
   return { card, project };
 });
+
+function renderCard({ card, project }) {
+  const translated = projectCopy(project);
+  const open = select(".card-visual", card);
+  const link = select(".card-link", card);
+  select("img", open).alt = translated.coverAlt;
+  select(".card-meta", card).textContent = translated.type;
+  select(".card-summary", card).textContent = translated.summary;
+  link.href = languages.link(project.url, language);
+  link.textContent = translated.action;
+  open.setAttribute("aria-label", messages[language].open(project.title));
+}
 
 const filters = [...document.querySelectorAll("[data-filter]")];
 function filterCards(active) {
@@ -261,37 +298,36 @@ function filterCards(active) {
     card.hidden = active !== "all" && active !== project.category;
     if (!card.hidden) shown++;
   });
-  select("#filter-status").textContent = shown + " proje gösteriliyor.";
+  select("#filter-status").textContent = messages[language].shown(shown);
+  const empty = select("#empty-filter");
   if (!shown) {
-    if (!select("#empty-filter")) {
-      const empty = make("p", "", "Bu kategoride henüz proje yok.");
-      empty.id = "empty-filter";
-      grid.after(empty);
-    }
+    const message = empty || make("p");
+    message.textContent = messages[language].empty;
+    message.id = "empty-filter";
+    if (!empty) grid.after(message);
   } else {
-    select("#empty-filter")?.remove();
+    empty?.remove();
   }
 }
 filters.forEach((filter) => filter.addEventListener("click", () => {
   if (selectedFilter !== filter.dataset.filter) filterCards(filter.dataset.filter);
 }));
-filterCards("all");
-
 const dialog = select("#project-dialog");
 const demo = select("#demo");
 let opener = null;
 
 function openProject(project, trigger) {
+  const translated = projectCopy(project);
   opener = trigger;
-  select("#dialog-category").textContent = project.type;
+  select("#dialog-category").textContent = translated.type;
   select("#dialog-title").textContent = project.title;
-  select("#dialog-intro").textContent = project.intro;
-  select("#dialog-note").textContent = project.note;
+  select("#dialog-intro").textContent = translated.intro;
+  select("#dialog-note").textContent = translated.note;
   demo.replaceChildren();
 
   if (project.url) {
-    const link = make("a", "button project-action", project.action);
-    link.href = project.url;
+    const link = make("a", "button project-action", translated.action);
+    link.href = languages.link(project.url, language);
     demo.append(link);
   }
 
@@ -316,31 +352,39 @@ const emailLink = select("#email-link");
 // SEÇİM GEÇMİŞİ — sayfa yenilenene kadar tamamlanan seçimler.
 const triedRoutes = new Set();
 let replyTimer;
+let activeRoute;
 
 function showRoute(id, project, route) {
   // Reciprocity: yanıt, daha önce tamamlanan seçime göre değişir.
   const seenOtherRoute = [...triedRoutes].some((tried) => tried !== id);
   triedRoutes.add(id);
+  activeRoute = { project, seenOtherRoute };
   heroState.mode = route.desen;
   heroState.phase = reduceMotion.matches ? 0 : heroState.phase + .9;
-  count.textContent = seenOtherRoute ? "İKİ YOL / " + route.desenAdi : route.desenAdi;
   hero.redraw();
-  response.textContent = seenOtherRoute ? route.digerOyundanSonra : route.ilkYanit;
-
-  heroProject.href = project.url;
-  heroProject.textContent = project.action;
-  heroProject.hidden = false;
-  recommendation.textContent = "Açılışta seçtiğin yol için önerim " + project.title + ".";
-  recommendation.hidden = false;
   // PROJE VURGUSU
   for (const { card } of cards) {
     card.classList.toggle("recommended", card.id === "kart-" + id);
   }
   filterCards("all");
+  renderRouteText();
+}
 
-  contactIntro.textContent = project.title + "’da " + route.iletisimKonusu + " hakkında fikrin varsa bana yazabilirsin.";
+function renderRouteText() {
+  const { project, seenOtherRoute } = activeRoute;
+  const route = gameCopy(project.id);
+  const copy = messages[language];
+  count.textContent = (seenOtherRoute ? copy.twoRoutes : "") + route.desenAdi;
+  response.textContent = seenOtherRoute ? route.digerOyundanSonra : route.ilkYanit;
+
+  heroProject.href = languages.link(project.url, language);
+  heroProject.textContent = projectCopy(project).action;
+  heroProject.hidden = false;
+  recommendation.textContent = copy.recommendation(project.title);
+  recommendation.hidden = false;
+  contactIntro.textContent = copy.invitation(project.title, route.iletisimKonusu);
   if (emailLink) {
-    emailLink.href = "mailto:" + profile.email + "?subject=" + encodeURIComponent(project.title + " hakkında");
+    emailLink.href = "mailto:" + profile.email + "?subject=" + encodeURIComponent(copy.subject(project.title));
   }
 }
 
@@ -350,8 +394,6 @@ for (const choice of routeChoices) {
   const id = choice.dataset.route;
   const project = profile.projects.find((item) => item.id === id);
   const route = sunum.oyunlar[id];
-  choice.textContent = route.dugmeYazisi;
-
   choice.addEventListener("click", () => {
     for (const other of routeChoices) other.setAttribute("aria-pressed", String(other === choice));
     clearTimeout(replyTimer);
@@ -359,3 +401,32 @@ for (const choice of routeChoices) {
     else replyTimer = setTimeout(() => showRoute(id, project, route), sunum.yanitGecikmesiMs);
   });
 }
+
+const languageSwitch = select(".language-switch");
+const languageButtons = [...languageSwitch.querySelectorAll("[data-language]")];
+
+function renderLanguage() {
+  languages.apply(language);
+  const biography = language === "en" ? languages.english : profile;
+  select("#bio").textContent = biography.bio;
+  select("#interests").replaceChildren(...biography.interests.map((interest) => make("li", "", interest)));
+  for (const choice of routeChoices) choice.textContent = gameCopy(choice.dataset.route).dugmeYazisi;
+  for (const button of languageButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+  cards.forEach(renderCard);
+  filterCards(selectedFilter);
+  syncHero();
+  if (activeRoute) renderRouteText();
+}
+
+for (const button of languageButtons) {
+  button.addEventListener("click", () => {
+    if (button.dataset.language === language) return;
+    language = button.dataset.language;
+    languages.remember(language);
+    renderLanguage();
+  });
+}
+renderLanguage();
+languageSwitch.hidden = false;

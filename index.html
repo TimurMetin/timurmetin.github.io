@@ -5,70 +5,78 @@
   “Seçimden önce görünen mesaj değişsin” → hero-response paragrafının içindeki yazıyı düzenle.
   “Gezinme menüsündeki ad değişsin” → MENÜ yazısını ara ve bağlantının görünen yazısını değiştir.
   Keşfet düğmelerinin yazıları için icerik.js içindeki dugmeYazisi değerine bak.
+  İngilizce sabit yazılar data-en değerlerinde, proje ve yanıt çevirileri ceviri.js dosyasında.
 -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Timur Metin’in oyun ve arayüz tasarımı çalışmalarından oluşan kişisel portfolyosu.">
+  <meta name="description" content="Timur Metin’in oyun ve arayüz tasarımı çalışmalarından oluşan kişisel portfolyosu." data-en-content="Timur Metin’s personal portfolio of games and interface design.">
   <meta name="theme-color" content="#f6f3ea">
-  <title>Timur Metin — Kişisel Portfolyo</title>
+  <title data-en="Timur Metin — Personal Portfolio">Timur Metin — Kişisel Portfolyo</title>
   <link rel="icon" type="image/png" href="assets/portfolyo.png">
-  <link rel="stylesheet" href="style.css?v=sunum">
+  <link rel="stylesheet" href="style.css?v=lang">
   <script src="assets/simplex-noise.js" defer></script>
   <script src="icerik.js?v=sunum" defer></script>
-  <script src="app.js?v=sunum" defer></script>
+  <script src="ceviri.js?v=lang" defer></script>
+  <script src="app.js?v=lang" defer></script>
 </head>
 <body>
-  <a class="skip" href="#ana-icerik">İçeriğe geç</a>
+  <a class="skip" href="#ana-icerik" data-en="Skip to content">İçeriğe geç</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#baslangic" aria-label="Timur Metin ana sayfa"><span aria-hidden="true" class="brand-mark">✳</span> Timur Metin</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü <span aria-hidden="true">+</span></button>
+      <a class="brand" href="#baslangic" aria-label="Timur Metin ana sayfa" data-en-label="Timur Metin home"><span aria-hidden="true" class="brand-mark">✳</span> Timur Metin</a>
       <!-- MENÜ -->
-      <nav id="site-nav" aria-label="Ana menü">
-        <a href="#projeler">Projeler</a>
-        <a href="#hakkimda">Hakkımda</a>
-        <a class="nav-contact" href="#iletisim">İletişim</a>
+      <nav id="site-nav" aria-label="Ana menü" data-en-label="Main navigation">
+        <a href="#projeler" data-en="Projects">Projeler</a>
+        <a href="#hakkimda" data-en="About">Hakkımda</a>
+        <a class="nav-contact" href="#iletisim" data-en="Contact">İletişim</a>
       </nav>
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Dil seçimi" data-en-label="Language selection" hidden>
+          <button type="button" data-language="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span data-en="Menu">Menü</span> <span class="menu-symbol" aria-hidden="true">+</span></button>
+      </div>
     </div>
   </header>
   <main id="ana-icerik">
     <section class="hero" id="baslangic" aria-labelledby="hero-title">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="kicker"><span aria-hidden="true">✳</span> KİŞİSEL PORTFOLYO</p>
+          <p class="kicker"><span aria-hidden="true">✳</span> <span data-en="Personal portfolio">KİŞİSEL PORTFOLYO</span></p>
           <h1 id="hero-title">Timur<br><em>Metin.</em></h1>
           <!-- GİRİŞ METNİ -->
-          <p class="hero-description">Bir seçim yap, oyunlarımda o seçimin neyi değiştirdiğini gör.</p>
-          <div class="hero-choices" role="group" aria-label="Hangi oyunu keşfetmek istersin?">
+          <p class="hero-description" data-en="Make a choice and see what it changes in my games.">Bir seçim yap, oyunlarımda o seçimin neyi değiştirdiğini gör.</p>
+          <div class="hero-choices" role="group" aria-label="Hangi oyunu keşfetmek istersin?" data-en-label="Which game would you like to explore?">
             <button type="button" data-route="flocklight" aria-pressed="false">Flocklight’ı keşfet</button>
             <button type="button" data-route="echo-tide" aria-pressed="false">Echo Tide’ı keşfet</button>
           </div>
-          <p class="hero-response" id="hero-response" role="status">Bir oyun seç. Desen değişecek ve oyunun bağlantısı burada görünecek.</p>
+          <p class="hero-response" id="hero-response" role="status" data-en="Pick a game. The pattern will change and a link to the game will appear here.">Bir oyun seç. Desen değişecek ve oyunun bağlantısı burada görünecek.</p>
           <a class="hero-project" id="hero-project" hidden></a>
-          <a class="all-projects" href="#projeler">Tüm projeleri gör</a>
+          <a class="all-projects" href="#projeler" data-en="See all projects">Tüm projeleri gör</a>
         </div>
         <div class="hero-visual">
-          <div class="visual-top"><span>ETKİLEŞİMLİ DESEN</span><span id="hero-count">BAŞLANGIÇ</span></div>
+          <div class="visual-top"><span data-en="Interactive pattern">ETKİLEŞİMLİ DESEN</span><span id="hero-count" data-en="START">BAŞLANGIÇ</span></div>
           <div class="hero-field" id="hero-field" aria-hidden="true">
             <canvas id="hero-art" aria-hidden="true"></canvas>
             <span class="hero-fallback" aria-hidden="true"></span>
           </div>
-          <div class="visual-bottom"><span>Desen seçimine göre değişir.</span><button id="pause-hero" class="quiet-button" type="button" aria-pressed="false">Hareketi durdur</button></div>
+          <div class="visual-bottom"><span data-en="The pattern changes with your choice.">Desen seçimine göre değişir.</span><button id="pause-hero" class="quiet-button" type="button" aria-pressed="false">Hareketi durdur</button></div>
         </div>
       </div>
     </section>
 
     <section class="projects-section shell" id="projeler" aria-labelledby="projects-title">
       <div class="section-intro">
-        <div><p class="kicker"><span aria-hidden="true">✳</span> PORTFOLYO</p><h2 id="projects-title">Seçili işler<span>.</span></h2></div>
-        <p>Oyunlar ve arayüz denemeleri. Bir kartı açarak tasarım fikrini okuyabilir veya projeyi doğrudan deneyebilirsin.</p>
+        <div><p class="kicker"><span aria-hidden="true">✳</span> <span data-en="Portfolio">PORTFOLYO</span></p><h2 id="projects-title"><span data-en="Selected work">Seçili işler</span><span class="heading-dot">.</span></h2></div>
+        <p data-en="Games and interface experiments. Open a card to read about the design or try the project directly.">Oyunlar ve arayüz denemeleri. Bir kartı açarak tasarım fikrini okuyabilir veya projeyi doğrudan deneyebilirsin.</p>
       </div>
-      <div class="filters" role="group" aria-label="Projeleri kategoriye göre filtrele">
-        <button type="button" data-filter="all" aria-pressed="true">Tümü</button>
-        <button type="button" data-filter="oyun" aria-pressed="false">Oyun</button>
-        <button type="button" data-filter="tasarim" aria-pressed="false">Tasarım</button>
+      <div class="filters" role="group" aria-label="Projeleri kategoriye göre filtrele" data-en-label="Filter projects by category">
+        <button type="button" data-filter="all" data-en="All" aria-pressed="true">Tümü</button>
+        <button type="button" data-filter="oyun" data-en="Games" aria-pressed="false">Oyun</button>
+        <button type="button" data-filter="tasarim" data-en="Design" aria-pressed="false">Tasarım</button>
       </div>
       <p class="sr-only" id="filter-status" role="status"></p>
       <p class="project-recommendation" id="project-recommendation" hidden></p>
@@ -78,23 +86,23 @@
 
     <section class="about-section" id="hakkimda" aria-labelledby="about-title">
       <div class="shell about-inner">
-        <div class="about-print" aria-hidden="true"><canvas id="about-art"></canvas><span>DESEN ESKİZİ</span></div>
+        <div class="about-print" aria-hidden="true"><canvas id="about-art"></canvas><span data-en="Pattern study">DESEN ESKİZİ</span></div>
         <div class="about-copy">
-          <p class="kicker"><span aria-hidden="true">✳</span> HAKKIMDA</p>
-          <h2 id="about-title">Tasarım<br><em>ve oyun.</em></h2>
+          <p class="kicker"><span aria-hidden="true">✳</span> <span data-en="About me">HAKKIMDA</span></p>
+          <h2 id="about-title"><span data-en="Design">Tasarım</span><br><em data-en="and play.">ve oyun.</em></h2>
           <p id="bio">Ben Timur. Tasarımla ilgileniyorum ve oyun oynamayı seviyorum. Oyunlarda bir kuralın oyuncunun kararlarını nasıl değiştirdiğini, arayüzlerde ise bir fikrin nasıl daha anlaşılır hâle geldiğini merak ediyorum.</p>
-          <ul class="interest-list" id="interests" aria-label="İlgi alanları"><li>Tasarım</li><li>Video oyunları</li></ul>
+          <ul class="interest-list" id="interests" aria-label="İlgi alanları" data-en-label="Interests"><li>Tasarım</li><li>Video oyunları</li></ul>
         </div>
       </div>
     </section>
 
     <section class="contact-section shell" id="iletisim" aria-labelledby="contact-title">
       <div>
-        <p class="kicker"><span aria-hidden="true">✳</span> İLETİŞİM</p>
-        <h2 id="contact-title">Konuşalım<span>.</span></h2>
+        <p class="kicker"><span aria-hidden="true">✳</span> <span data-en="Contact">İLETİŞİM</span></p>
+        <h2 id="contact-title"><span data-en="Let’s talk">Konuşalım</span><span class="heading-dot">.</span></h2>
       </div>
       <div>
-        <p id="contact-intro">Projeler hakkında geri bildirim veya birlikte üretme fikrin varsa bana ulaşabilirsin.</p>
+        <p id="contact-intro" data-en="Get in touch if you have feedback on a project or an idea for a collaboration.">Projeler hakkında geri bildirim veya birlikte üretme fikrin varsa bana ulaşabilirsin.</p>
         <ul class="contact-links" id="contact-links"></ul>
       </div>
     </section>
@@ -102,16 +110,16 @@
 
   <footer>
     <div class="shell footer-inner">
-      <a class="brand" href="#baslangic" aria-label="Timur Metin ana sayfa"><span aria-hidden="true" class="brand-mark">✳</span> Timur Metin</a>
+      <a class="brand" href="#baslangic" aria-label="Timur Metin ana sayfa" data-en-label="Timur Metin home"><span aria-hidden="true" class="brand-mark">✳</span> Timur Metin</a>
       <small>© 2026 <span id="footer-author">Timur Metin</span></small>
-      <div class="footer-links"><a href="https://github.com/TimurMetin/timurmetin.github.io#krediler">Krediler</a><a href="#baslangic">Başa dön</a></div>
+      <div class="footer-links"><a href="https://github.com/TimurMetin/timurmetin.github.io#krediler" data-en="Credits">Krediler</a><a href="#baslangic" data-en="Back to top">Başa dön</a></div>
     </div>
   </footer>
 
   <dialog id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-heading">
       <div><p class="kicker" id="dialog-category"></p><h2 id="dialog-title" tabindex="-1"></h2></div>
-      <form method="dialog"><button class="close-button" aria-label="Projeyi kapat" type="submit">×</button></form>
+      <form method="dialog"><button class="close-button" aria-label="Projeyi kapat" data-en-label="Close project" type="submit">×</button></form>
     </div>
     <div class="dialog-content">
       <p id="dialog-intro"></p>
