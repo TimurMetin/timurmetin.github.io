@@ -8,7 +8,7 @@
   <title data-en="Timur Metin — Personal Portfolio">Timur Metin — Kişisel Portfolyo</title>
   <link rel="icon" type="image/png" href="assets/portfolyo.png">
   <script src="tema.js?v=tasarim"></script>
-  <link rel="stylesheet" href="style.css?v=tasarim">
+  <link rel="stylesheet" href="style.css?v=yerlesim">
   <script src="assets/simplex-noise.js" defer></script>
   <script src="icerik.js?v=sunum" defer></script>
   <script src="ceviri.js?v=lang" defer></script>
@@ -42,29 +42,32 @@
   <main id="ana-icerik">
     <section class="hero" id="baslangic" aria-labelledby="hero-title">
       <div class="shell hero-inner">
-        <div class="hero-copy">
+        <div class="hero-heading">
           <p class="kicker"><span aria-hidden="true">✳</span> <span data-en="Personal portfolio">KİŞİSEL PORTFOLYO</span></p>
-          <h1 id="hero-title">Timur<br><em>Metin.</em></h1>
-          <!-- GİRİŞ METNİ -->
-          <p class="hero-description" data-en="Make a choice and see what it changes in my games.">Bir seçim yap, oyunlarımda o seçimin neyi değiştirdiğini gör.</p>
-          <div class="hero-choices" role="group" aria-label="Hangi oyunu keşfetmek istersin?" data-en-label="Which game would you like to explore?">
-            <button type="button" data-route="flocklight" aria-pressed="false">Flocklight’ı keşfet</button>
-            <button type="button" data-route="echo-tide" aria-pressed="false">Echo Tide’ı keşfet</button>
-          </div>
-          <p class="hero-response" id="hero-response" role="status" data-en="Pick a game. The pattern will change and a link to the game will appear here.">Bir oyun seç. Desen değişecek ve oyunun bağlantısı burada görünecek.</p>
-          <div class="hero-links">
-            <a class="hero-project" id="hero-project" hidden></a>
-            <a class="all-projects" href="#projeler" data-en="See all projects">Tüm projeleri gör</a>
-            <a class="all-projects mini-game-link" href="#mini-oyun" data-en="Play the mini-game" hidden>Mini oyunu oyna</a>
-          </div>
+          <h1 id="hero-title">Timur <em>Metin.</em></h1>
         </div>
-        <div class="hero-visual">
-          <div class="visual-top"><span data-en="Interactive pattern">ETKİLEŞİMLİ DESEN</span><span id="hero-count" data-en="START">BAŞLANGIÇ</span></div>
-          <div class="hero-field" id="hero-field" aria-hidden="true">
-            <canvas id="hero-art" aria-hidden="true"></canvas>
-            <span class="hero-fallback" aria-hidden="true"></span>
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="hero-description" data-en="Make a choice and see what it changes in my games.">Bir seçim yap, oyunlarımda o seçimin neyi değiştirdiğini gör.</p>
+            <div class="hero-choices" role="group" aria-label="Hangi oyunu keşfetmek istersin?" data-en-label="Which game would you like to explore?">
+              <button type="button" data-route="flocklight" aria-pressed="false">Flocklight’ı keşfet</button>
+              <button type="button" data-route="echo-tide" aria-pressed="false">Echo Tide’ı keşfet</button>
+            </div>
+            <p class="hero-response" id="hero-response" role="status" data-en="Pick a game. The pattern will change and a link to the game will appear here.">Bir oyun seç. Desen değişecek ve oyunun bağlantısı burada görünecek.</p>
+            <div class="hero-links">
+              <a class="hero-project" id="hero-project" hidden></a>
+              <a class="all-projects" href="#projeler" data-en="See all projects">Tüm projeleri gör</a>
+              <a class="all-projects mini-game-link" href="#mini-oyun" data-en="Play the mini-game" hidden>Mini oyunu oyna</a>
+            </div>
           </div>
-          <div class="visual-bottom"><span data-en="The pattern changes with your choice.">Desen seçimine göre değişir.</span><button id="pause-hero" class="quiet-button" type="button" aria-pressed="false">Hareketi durdur</button></div>
+          <div class="hero-visual">
+            <div class="visual-top"><span data-en="Interactive pattern">ETKİLEŞİMLİ DESEN</span><span id="hero-count" data-en="START">BAŞLANGIÇ</span></div>
+            <div class="hero-field" id="hero-field" aria-hidden="true">
+              <canvas id="hero-art" aria-hidden="true"></canvas>
+              <span class="hero-fallback" aria-hidden="true"></span>
+            </div>
+            <div class="visual-bottom"><span data-en="The pattern changes with your choice.">Desen seçimine göre değişir.</span><button id="pause-hero" class="quiet-button" type="button" aria-pressed="false">Hareketi durdur</button></div>
+          </div>
         </div>
       </div>
     </section>
