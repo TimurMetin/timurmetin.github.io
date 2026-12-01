@@ -7,13 +7,13 @@ window.PORTFOLYO = {
   interests: ["Tasarım", "Video oyunları"],
   email: "timurmetin55@gmail.com",
   github: "https://github.com/TimurMetin",
-  social: "",
+  social: "https://www.instagram.com/timurmetin1/",
   projects: [
     {
       category: "oyun",
       id: "flocklight",
       title: "Flocklight",
-      type: "Sürü simülasyonu",
+      type: "Ödev 1 · Sürü simülasyonu",
       cover: "assets/covers/flocklight.webp",
       coverAlt: "Ormanda ateş böceklerinin Ay Kapısı’na uzanan ışık izi",
       summary: "Ormana üç ışık yerleştir ve ateş böceklerinin eve giden yolu bulmasına yardım et.",

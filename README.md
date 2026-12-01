@@ -17,7 +17,7 @@ Bu akış `app.js` içinde `showRoute` ve `routeChoices` bölümündedir. `YANIT
 
 ## Projeler
 
-- [Flocklight](https://timurmetin.github.io/flocklight/) · Agency ve Emergence üzerine ateş böceği oyunu
+- [Flocklight](https://timurmetin.github.io/flocklight/) · **Ödev 1** · Agency ve Emergence üzerine ateş böceği oyunu
 - [Echo Tide](echo-tide/) · Hareket kaydıyla fener yakılan 3B oyun
 - [Gravity Tank](gravity-tank/) · Görünür ve gizli göstergelerle geri bildirim deneyi
 - [Temporal Paradox](temporal-paradox/) · Geçmiş hareketin tekrarlandığı iki boyutlu deney

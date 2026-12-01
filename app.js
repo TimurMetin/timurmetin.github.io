@@ -207,7 +207,7 @@ const contactLinks = select("#contact-links");
 const contacts = [
   [profile.email, profile.email && "mailto:" + profile.email],
   ["GitHub", profile.github],
-  ["Sosyal medya", profile.social],
+  ["Instagram", profile.social],
 ];
 for (const [label, href] of contacts) {
   if (!href) continue;
