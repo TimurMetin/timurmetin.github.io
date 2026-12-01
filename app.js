@@ -1,5 +1,14 @@
 "use strict";
 
+/*
+  SUNUMDA BURAYA BAK — ETKİLEŞİMİN KURALLARI
+  “İlk seçim nerede tutuluyor?” → SEÇİM GEÇMİŞİ yazısını ara. triedRoutes tamamlanan seçimleri tutar.
+  “Düğme klavyeyle nasıl çalışıyor?” → DÜĞME TIKLAMASI yazısını ara. Enter ve Boşluk da click olayını çalıştırır.
+  “Desen fareyi daha çabuk takip etsin” → FARE TAKİBİ altındaki iki .12 değerini .24 yap.
+  “Seçimde kartın çerçevesi görünmesin” → PROJE VURGUSU altında toggle çağrısının ikinci değerini false yap.
+  Yanıt gecikmesi, desen hızı ve yanıt yazıları için icerik.js içindeki SUNUM AYARLARI bölümüne bak.
+*/
+
 const profile = window.PORTFOLYO;
 const sunum = profile.sunum;
 const desenHizi = .00065 * sunum.desenHizi;
@@ -130,6 +139,7 @@ function animateHero(now) {
   heroFrame = 0;
   if (heroLast) heroState.phase += Math.min(now - heroLast, 50) * desenHizi;
   heroLast = now;
+  // FARE TAKİBİ
   heroState.x += (pointerX - heroState.x) * .12;
   heroState.y += (pointerY - heroState.y) * .12;
   hero.redraw();
@@ -322,6 +332,7 @@ function showRoute(id, project, route) {
   heroProject.hidden = false;
   recommendation.textContent = "Açılışta seçtiğin yol için önerim " + project.title + ".";
   recommendation.hidden = false;
+  // PROJE VURGUSU
   for (const { card } of cards) {
     card.classList.toggle("recommended", card.id === "kart-" + id);
   }
@@ -333,6 +344,7 @@ function showRoute(id, project, route) {
   }
 }
 
+// DÜĞME TIKLAMASI
 // Agency: ziyaretçi keşif yolunu seçer ve fikrini değiştirebilir.
 for (const choice of routeChoices) {
   const id = choice.dataset.route;

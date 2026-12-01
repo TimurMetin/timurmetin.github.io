@@ -1,3 +1,10 @@
+/*
+  SUNUMDA BURAYA BAK — RENKLER VE YERLEŞİM
+  “Sayfanın zemin rengi değişsin” → hemen aşağıdaki --paper değerini düzenle.
+  “Masaüstünde iki proje sütunu olsun” → PROJE DÜZENİ altında repeat(3, ...) içindeki 3’ü 2 yap.
+  “Telefonda kart aralığı artsın” → TELEFON DÜZENİ altında .project-grid gap değerini .9rem yerine 1.25rem yap.
+  Seçili keşfet düğmesinin rengi için icerik.js içindeki seciliDugmeRengi değerine bak.
+*/
 :root {
   --paper: #f6f3ea;
   --ink: #19162b;
@@ -83,6 +90,7 @@ h2 { font-size: clamp(3rem, 6.2vw, 6rem); line-height: .95; letter-spacing: -.08
 .filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
 .filters button:hover:not([aria-pressed="true"]) { background: var(--yellow); color: var(--ink); }
 .project-recommendation { margin: -.35rem 0 1.15rem; color: var(--purple); font-weight: 700; }
+/* PROJE DÜZENİ */
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .project-card { border: 1px solid var(--line); background: #fbf9f3; min-width: 0; display: flex; flex-direction: column; }
 .card-visual { padding: 0; border: 0; position: relative; width: 100%; aspect-ratio: 1.56; display: block; overflow: hidden; }
@@ -135,6 +143,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .project-grid { gap: .75rem; }
   .card-content { padding: .85rem; }
 }
+/* TELEFON DÜZENİ */
 @media (max-width: 42rem) {
   .shell { width: calc(100% - 2rem); }
   .header-inner { min-height: 3.75rem; flex-wrap: wrap; gap: 0; }

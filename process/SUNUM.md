@@ -11,6 +11,8 @@
 
 [icerik.js](../icerik.js) dosyasını aç. En üstteki **SUNUM AYARLARI** bölümünde hoca ne istediyse o değeri değiştir.
 
+Ana dosyaların başında **SUNUMDA BURAYA BAK** notu var. Ayarlar ve proje bilgileri için [icerik.js](../icerik.js), etkileşim kuralları için [app.js](../app.js), sayfadaki sabit yazılar için [index.html](../index.html), renkler ve yerleşim için [style.css](../style.css).
+
 | İstenen değişiklik | Değiştirilecek değer |
 | --- | --- |
 | Yanıt iki kat geç gelsin | `yanitGecikmesiMs` değerini `180` yerine `360` yap. |

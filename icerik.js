@@ -1,5 +1,14 @@
 "use strict";
 
+/*
+  SUNUMDA BURAYA BAK — EN ÇOK SORULABİLECEK AYARLAR
+  “Yanıt iki kat geç gelsin” → yanitGecikmesiMs değerini 180 yerine 360 yap.
+  “Desen iki kat hızlı aksın” → desenHizi değerini 1 yerine 2 yap.
+  “Seçili düğme açık mor olsun” → seciliDugmeRengi değerini "#c8aff6" yap.
+  “Düğme veya yanıt yazısı değişsin” → ilgili oyunun dugmeYazisi, ilkYanit veya digerOyundanSonra değerini düzenle.
+  “Proje açıklaması veya adresi değişsin” → projects içinde oyunu bul, summary veya url değerini düzenle.
+*/
+
 window.PORTFOLYO = {
   // SUNUM AYARLARI
   // Sunumda bir değişiklik istendiğinde bu bölümdeki ilgili değeri düzenle.
