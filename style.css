@@ -1,10 +1,3 @@
-/*
-  SUNUMDA BURAYA BAK — RENKLER VE YERLEŞİM
-  “Sayfanın zemin rengi değişsin” → hemen aşağıdaki --paper değerini düzenle.
-  “Masaüstünde iki proje sütunu olsun” → PROJE DÜZENİ altında repeat(3, ...) içindeki 3’ü 2 yap.
-  “Telefonda kart aralığı artsın” → TELEFON DÜZENİ altında .project-grid gap değerini .9rem yerine 1.25rem yap.
-  Seçili keşfet düğmesinin rengi için icerik.js içindeki seciliDugmeRengi değerine bak.
-*/
 :root {
   --paper: #f6f3ea;
   --ink: #19162b;

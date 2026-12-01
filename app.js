@@ -1,14 +1,5 @@
 "use strict";
 
-/*
-  SUNUMDA BURAYA BAK — ETKİLEŞİMİN KURALLARI
-  “İlk seçim nerede tutuluyor?” → SEÇİM GEÇMİŞİ yazısını ara. triedRoutes tamamlanan seçimleri tutar.
-  “Düğme klavyeyle nasıl çalışıyor?” → DÜĞME TIKLAMASI yazısını ara. Enter ve Boşluk da click olayını çalıştırır.
-  “Desen fareyi daha çabuk takip etsin” → FARE TAKİBİ altındaki iki .12 değerini .24 yap.
-  “Seçimde kartın çerçevesi görünmesin” → PROJE VURGUSU altında toggle çağrısının ikinci değerini false yap.
-  Yanıt gecikmesi, desen hızı ve yanıt yazıları için icerik.js içindeki SUNUM AYARLARI bölümüne bak.
-*/
-
 const profile = window.PORTFOLYO;
 const sunum = profile.sunum;
 const languages = window.PORTFOLYO_DIL;

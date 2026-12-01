@@ -15,8 +15,6 @@ Oyun ve arayüz çalışmalarımı, ziyaretçinin kendi seçimiyle gezebildiği 
 - **Agency** · İki keşif yolundan birini seçebilir veya doğrudan proje listesine gidebilirsin. Seçim, önerilen projeyi gerçekten değiştirir.
 - **Reciprocity** · Site ilk seçimi sayfa açık kaldığı sürece hatırlar. İkinci yolda önceki mekaniğe göre bir karşılaştırma verir. Proje vurgusu ve iletişimdeki geri bildirim konusu da seçime göre değişir.
 
-Canlı değişiklikte [icerik.js](icerik.js) dosyasının başındaki **SUNUM AYARLARI** bölümünü kullan. Seçim geçmişi ve yanıtın nasıl üretildiği `app.js` içindeki **SEÇİM GEÇMİŞİ** bölümündedir.
-
 ## Projeler
 
 - [Flocklight](https://timurmetin.github.io/flocklight/) · **Ödev 1** · Agency ve Emergence üzerine ateş böceği oyunu
@@ -34,7 +32,7 @@ Canlı değişiklikte [icerik.js](icerik.js) dosyasının başındaki **SUNUM AY
 
 - [Proje notu](PROJECT-NOTE.md)
 - [Araştırma, sayfa iskeleti ve prototip görselleri](process/)
-- [Sunum ve canlı değişiklik provası](process/SUNUM.md)
+- [Sunum provası](process/SUNUM.md)
 
 ## Krediler
 
