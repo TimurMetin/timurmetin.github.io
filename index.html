@@ -7,7 +7,8 @@
   <meta name="theme-color" content="#f6f3ea">
   <title data-en="Timur Metin — Personal Portfolio">Timur Metin — Kişisel Portfolyo</title>
   <link rel="icon" type="image/png" href="assets/portfolyo.png">
-  <link rel="stylesheet" href="style.css?v=lang">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="style.css?v=tema">
   <script src="assets/simplex-noise.js" defer></script>
   <script src="icerik.js?v=sunum" defer></script>
   <script src="ceviri.js?v=lang" defer></script>
@@ -29,6 +30,10 @@
           <button type="button" data-language="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
           <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
         </div>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Koyu mod" data-en-label="Dark mode" title="Koyu mod" data-en-title="Dark mode" hidden>
+          <span class="theme-moon" aria-hidden="true">☾</span>
+          <span class="theme-sun" aria-hidden="true">☼</span>
+        </button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span data-en="Menu">Menü</span> <span class="menu-symbol" aria-hidden="true">+</span></button>
       </div>
     </div>
