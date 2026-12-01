@@ -14,7 +14,7 @@
 
   function applyTheme() {
     root.dataset.theme = dark ? "dark" : "light";
-    themeColor.content = dark ? "#111114" : "#f6f3ea";
+    themeColor.content = dark ? "#191617" : "#f8f1e5";
   }
 
   applyTheme();
