@@ -57,7 +57,7 @@ h1 em { display: inline-block; padding: .08em .075em .12em 0; font-family: var(-
 #hero-project:hover { background: var(--paper); }
 .hero-choices { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
 .hero-choices button { border: 1px solid #ad9abf; border-radius: 99px; padding: .62rem .85rem; min-height: 2.75rem; background: transparent; color: var(--paper); font-weight: 700; }
-.hero-choices button:hover, .hero-choices button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.hero-choices button:hover, .hero-choices button[aria-pressed="true"] { background: var(--secili-dugme-rengi, var(--yellow)); border-color: var(--secili-dugme-rengi, var(--yellow)); color: var(--ink); }
 .hero-response { max-width: 29rem; min-height: 3.4em; margin-top: .8rem; color: #ded8e4; line-height: 1.5; }
 .hero-visual { min-width: 0; display: flex; flex-direction: column; isolation: isolate; }
 .visual-top, .visual-bottom { display: flex; justify-content: space-between; align-items: center; gap: .7rem; font: .83rem/1.4 var(--mono); color: #ded8e4; }

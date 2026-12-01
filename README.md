@@ -13,7 +13,7 @@ Oyun ve arayüz çalışmalarımı, ziyaretçinin kendi seçimiyle gezebildiği 
 - **Agency** · İki keşif yolundan birini seçebilir veya doğrudan proje listesine gidebilirsin. Seçim, önerilen projeyi gerçekten değiştirir.
 - **Reciprocity** · Site ilk seçimi sayfa açık kaldığı sürece hatırlar. İkinci yolda önceki mekaniğe göre bir karşılaştırma verir. Proje vurgusu ve iletişimdeki geri bildirim konusu da seçime göre değişir.
 
-Bu akış `app.js` içinde `showRoute` ve `routeChoices` bölümündedir. `YANIT_GECIKMESI_MS` ve `DESEN_HIZI` canlı değişiklik için üstte yer alır.
+Canlı değişiklikte [icerik.js](icerik.js) dosyasının başındaki **SUNUM AYARLARI** bölümünü kullan. Seçim geçmişi ve yanıtın nasıl üretildiği `app.js` içindeki **SEÇİM GEÇMİŞİ** bölümündedir.
 
 ## Projeler
 

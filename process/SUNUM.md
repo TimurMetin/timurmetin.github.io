@@ -7,14 +7,23 @@
 5. **5:20–7:20 · Canlı değişiklik.** Hoca isteğini söyledikten sonra ilgili değeri değiştir, kaydet, yenile ve etkisini göster.
 6. **7:20–8:00 · Sonuç.** Değişiklik ziyaretçi davranışını nasıl etkiledi? Bir kişiyle yaptığın testten bir somut gözlem ve iyileştirme anlat.
 
-## Kodda nerede?
+## Sunumda açacağın dosya
 
-- `app.js` başında `YANIT_GECIKMESI_MS`. Prova için 180 değerini 360 yap. Kaydedip sayfayı yenile. Azaltılmış hareket kapalıyken aynı iki düğmeyi sırayla dene. Sonra değeri 180’e al.
-- `app.js` başında `DESEN_HIZI`. Bu değer çizginin hareket hızını ayarlar. `showRoute` içindeki karar ve metinleri değiştirmez.
-- `app.js` içindeki `routes`. Her seçimin ilk yanıtı `first`, diğer yolu da gördükten sonraki yanıtı `after`.
-- `app.js` içindeki `triedRoutes`. Görülen yolları sayfa açıkken hatırlar. `showRoute` buna bakarak yanıtı, proje vurgusunu ve iletişim konusunu günceller.
-- `icerik.js`. Proje listesi, biyografi ve bağlantılar.
+[icerik.js](../icerik.js) dosyasını aç. En üstteki **SUNUM AYARLARI** bölümünde hoca ne istediyse o değeri değiştir.
+
+| İstenen değişiklik | Değiştirilecek değer |
+| --- | --- |
+| Yanıt iki kat geç gelsin | `yanitGecikmesiMs` değerini `180` yerine `360` yap. |
+| Desen iki kat hızlı hareket etsin | `desenHizi` değerini `1` yerine `2` yap. |
+| Seçili düğme açık mor olsun | `seciliDugmeRengi` değerini `"#c8aff6"` yap. |
+| Oyun düğmesindeki yazı değişsin | İlgili oyunun `dugmeYazisi` metnini değiştir. |
+| İlk veya ikinci yanıt değişsin | İlgili oyunun `ilkYanit` veya `digerOyundanSonra` metnini değiştir. |
+| Bir oyunun seçimi farklı bir desen versin | İlgili oyunun `desen` değerini `0`, `1` veya `2` yap. |
+
+Hocan sitenin ilk seçimi nasıl hatırladığını sorarsa `app.js` dosyasında **SEÇİM GEÇMİŞİ** yazısını ara. `triedRoutes` tamamlanan seçimleri tutar. `showRoute` buna bakarak hangi yanıtın gösterileceğini belirler.
 
 ## Yerel prova
 
-Klasörü açıp terminalde `python3 -m http.server 8000` çalıştır. Tarayıcıdan `http://localhost:8000/` adresini aç. Kaydedip yenileyince değişiklik görünür. Terminalde Ctrl+C sunucuyu durdurur.
+ZIP’ten çıkan klasörde `index.html` dosyasını tarayıcıda aç. Editörde `icerik.js` dosyasında `yanitGecikmesiMs` değerini `180` yerine `360` yap. **Cmd+S** ile kaydet, yerel sayfayı **Cmd+R** ile yenile ve bir keşfet düğmesine bas. Gecikmeyi göstermek için sistemde azaltılmış hareket tercihi kapalı olmalı. Prova bitince değeri `180` olarak kaydet.
+
+Yerel proje bağlantılarını da denemek için Python 3 kuruluysa klasörde `python3 -m http.server 8000` çalıştır ve tarayıcıda `http://localhost:8000/` adresini aç.

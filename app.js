@@ -1,10 +1,9 @@
 "use strict";
 
 const profile = window.PORTFOLYO;
-
-// Sunumda değiştirilebilecek iki ayar.
-const YANIT_GECIKMESI_MS = 180;
-const DESEN_HIZI = .00065;
+const sunum = profile.sunum;
+const desenHizi = .00065 * sunum.desenHizi;
+document.documentElement.style.setProperty("--secili-dugme-rengi", sunum.seciliDugmeRengi);
 const colors = {
   night: "#1a152c",
   cream: "#f6f3ea",
@@ -129,7 +128,7 @@ let pointerY = 0;
 
 function animateHero(now) {
   heroFrame = 0;
-  if (heroLast) heroState.phase += Math.min(now - heroLast, 50) * DESEN_HIZI;
+  if (heroLast) heroState.phase += Math.min(now - heroLast, 50) * desenHizi;
   heroLast = now;
   heroState.x += (pointerX - heroState.x) * .12;
   heroState.y += (pointerY - heroState.y) * .12;
@@ -304,23 +303,7 @@ const recommendation = select("#project-recommendation");
 const contactIntro = select("#contact-intro");
 const emailLink = select("#email-link");
 
-const routes = {
-  flocklight: {
-    mode: 2,
-    label: "Sürü",
-    first: "Flocklight’ta ışıkları nereye koyduğun, sürünün izleyeceği yolu değiştirir.",
-    after: "Echo Tide yolunu gördün. Flocklight’ta ise sonucu ışıkları nereye koyduğun değiştirir.",
-    topic: "sürünün ışıklara nasıl tepki verdiği",
-  },
-  "echo-tide": {
-    mode: 1,
-    label: "Yankı",
-    first: "Echo Tide’da kaydettiğin yol, sonraki hamlende fenerleri yakmana yardım eder.",
-    after: "Flocklight yolunu gördün. Echo Tide’da ise sonucu kaydettiğin hamlenin zamanlaması değiştirir.",
-    topic: "hareket kaydının sonraki hamleyi nasıl etkilediği",
-  },
-};
-
+// SEÇİM GEÇMİŞİ — sayfa yenilenene kadar tamamlanan seçimler.
 const triedRoutes = new Set();
 let replyTimer;
 
@@ -328,11 +311,11 @@ function showRoute(id, project, route) {
   // Reciprocity: yanıt, daha önce tamamlanan seçime göre değişir.
   const seenOtherRoute = [...triedRoutes].some((tried) => tried !== id);
   triedRoutes.add(id);
-  heroState.mode = route.mode;
+  heroState.mode = route.desen;
   heroState.phase = reduceMotion.matches ? 0 : heroState.phase + .9;
-  count.textContent = seenOtherRoute ? "İKİ YOL / " + route.label : route.label;
+  count.textContent = seenOtherRoute ? "İKİ YOL / " + route.desenAdi : route.desenAdi;
   hero.redraw();
-  response.textContent = seenOtherRoute ? route.after : route.first;
+  response.textContent = seenOtherRoute ? route.digerOyundanSonra : route.ilkYanit;
 
   heroProject.href = project.url;
   heroProject.textContent = project.action;
@@ -344,7 +327,7 @@ function showRoute(id, project, route) {
   }
   filterCards("all");
 
-  contactIntro.textContent = project.title + "’da " + route.topic + " hakkında fikrin varsa bana yazabilirsin.";
+  contactIntro.textContent = project.title + "’da " + route.iletisimKonusu + " hakkında fikrin varsa bana yazabilirsin.";
   if (emailLink) {
     emailLink.href = "mailto:" + profile.email + "?subject=" + encodeURIComponent(project.title + " hakkında");
   }
@@ -352,12 +335,15 @@ function showRoute(id, project, route) {
 
 // Agency: ziyaretçi keşif yolunu seçer ve fikrini değiştirebilir.
 for (const choice of routeChoices) {
+  const id = choice.dataset.route;
+  const project = profile.projects.find((item) => item.id === id);
+  const route = sunum.oyunlar[id];
+  choice.textContent = route.dugmeYazisi;
+
   choice.addEventListener("click", () => {
-    const id = choice.dataset.route;
-    const project = profile.projects.find((item) => item.id === id);
     for (const other of routeChoices) other.setAttribute("aria-pressed", String(other === choice));
     clearTimeout(replyTimer);
-    if (reduceMotion.matches) showRoute(id, project, routes[id]);
-    else replyTimer = setTimeout(() => showRoute(id, project, routes[id]), YANIT_GECIKMESI_MS);
+    if (reduceMotion.matches) showRoute(id, project, route);
+    else replyTimer = setTimeout(() => showRoute(id, project, route), sunum.yanitGecikmesiMs);
   });
 }

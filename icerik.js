@@ -1,7 +1,34 @@
 "use strict";
 
-// Profil bilgileri, iletişim bağlantıları ve proje kartları.
 window.PORTFOLYO = {
+  // SUNUM AYARLARI
+  // Sunumda bir değişiklik istendiğinde bu bölümdeki ilgili değeri düzenle.
+  sunum: {
+    yanitGecikmesiMs: 180, // 360 yaparsan yanıt iki kat geç gelir.
+    desenHizi: 1, // 2 yaparsan desen iki kat hızlı hareket eder.
+    seciliDugmeRengi: "#e8fb74", // Açık mor örneği "#c8aff6".
+
+    oyunlar: {
+      flocklight: {
+        dugmeYazisi: "Flocklight’ı keşfet",
+        ilkYanit: "Flocklight’ta ışıkları nereye koyduğun, sürünün izleyeceği yolu değiştirir.",
+        digerOyundanSonra: "Echo Tide yolunu gördün. Flocklight’ta ise sonucu ışıkları nereye koyduğun değiştirir.",
+        desen: 2,
+        desenAdi: "Sürü",
+        iletisimKonusu: "sürünün ışıklara nasıl tepki verdiği",
+      },
+      "echo-tide": {
+        dugmeYazisi: "Echo Tide’ı keşfet",
+        ilkYanit: "Echo Tide’da kaydettiğin yol, sonraki hamlende fenerleri yakmana yardım eder.",
+        digerOyundanSonra: "Flocklight yolunu gördün. Echo Tide’da ise sonucu kaydettiğin hamlenin zamanlaması değiştirir.",
+        desen: 1,
+        desenAdi: "Yankı",
+        iletisimKonusu: "hareket kaydının sonraki hamleyi nasıl etkilediği",
+      },
+    },
+  },
+
+  // Profil bilgileri, iletişim bağlantıları ve proje kartları.
   author: "Timur Metin",
   bio: "Ben Timur. Yaşar Üniversitesi’nde Yeni Medya okuyorum. Tasarımla ilgileniyorum ve oyun oynamayı seviyorum. Çalışmalarımda önce bir kuralı deniyorum, sonra farklı seçimlerin sonucu nasıl değiştirdiğine bakıyorum.",
   interests: ["Tasarım", "Video oyunları"],
